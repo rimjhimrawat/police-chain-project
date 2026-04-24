@@ -1,0 +1,31 @@
+{
+  "name": "police-chain",
+  "version": "1.0.0",
+  "description": "Blockchain-based FIR management system for transparent and tamper-proof police case tracking",
+  "main": "backend/server.js",
+  "scripts": {
+    "start:backend": "cd backend && node server.js",
+    "start:frontend": "cd frontend && npm run dev",
+    "start:blockchain": "cd blockchain && npx hardhat node",
+    "deploy": "cd blockchain && npx hardhat run scripts/deploy.js --network localhost",
+    "test": "cd blockchain && npx hardhat test",
+    "dev": "concurrently \"npm run start:blockchain\" \"npm run start:backend\" \"npm run start:frontend\""
+  },
+  "keywords": [
+    "blockchain",
+    "ethereum",
+    "police",
+    "fir",
+    "smart-contracts",
+    "solidity",
+    "hardhat",
+    "react",
+    "express",
+    "mongodb"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Police-Chain | Digital Ledger of Truth</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-tint": "#b8c3ff",
+                        "on-tertiary-fixed-variant": "#004f53",
+                        "on-secondary-container": "#c4abff",
+                        "primary-fixed": "#dde1ff",
+                        "inverse-surface": "#dfe2f3",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "surface": "#0f131f",
+                        "outline-variant": "#434656",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#2c303d",
+                        "surface-bright": "#353946",
+                        "error": "#ffb4ab",
+                        "error-container": "#93000a",
+                        "primary": "#b8c3ff",
+                        "surface-container-low": "#171b28",
+                        "surface-variant": "#313442",
+                        "inverse-primary": "#124af0",
+                        "tertiary": "#00dce5",
+                        "background": "#0f131f",
+                        "primary-fixed-dim": "#b8c3ff",
+                        "surface-container-lowest": "#0a0e1a",
+                        "secondary": "#d0bcff",
+                        "tertiary-fixed-dim": "#00dce5",
+                        "secondary-fixed": "#e9ddff",
+                        "on-surface-variant": "#c4c5d9",
+                        "on-secondary-fixed": "#23005c",
+                        "on-primary-container": "#efefff",
+                        "tertiary-container": "#00797e",
+                        "outline": "#8e90a2",
+                        "on-surface": "#dfe2f3",
+                        "secondary-container": "#571bc1",
+                        "primary-container": "#2e5bff",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed": "#002021",
+                        "on-secondary": "#3c0091",
+                        "on-tertiary": "#003739",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "surface-container-highest": "#313442",
+                        "on-background": "#dfe2f3",
+                        "surface-container": "#1b1f2c",
+                        "tertiary-fixed": "#63f7ff",
+                        "surface-dim": "#0f131f",
+                        "on-primary-fixed-variant": "#0035be",
+                        "on-primary": "#002388",
+                        "surface-container-high": "#262a37",
+                        "on-tertiary-container": "#bbfbff",
+                        "on-primary-fixed": "#001356"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0a0e1a;
+            color: #dfe2f3;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .glass-panel {
+            background: rgba(23, 27, 40, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #b8c3ff 0%, #d0bcff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .primary-gradient {
+            background: linear-gradient(135deg, #2e5bff 0%, #571bc1 100%);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-primary-container selection:text-white">
+    <!-- TopNavBar -->
+    <nav
+        class="flex justify-between items-center w-full px-8 py-4 fixed top-0 left-0 bg-[#0a0e1a]/80 backdrop-blur-3xl border-b border-[#434656]/15 shadow-[0_0_40px_rgba(184,195,255,0.08)] z-50">
+        <div class="text-2xl font-black text-white flex items-center gap-2 font-['Inter'] tracking-tight">
+            <span class="material-symbols-outlined text-primary-container"
+                style="font-variation-settings: 'FILL' 1;">security</span>
+            Police-Chain
+        </div>
+        <div class="hidden md:flex items-center gap-8 font-['Inter'] font-bold tracking-tight">
+            <a class="text-[#b8c3ff] border-b-2 border-[#b8c3ff] pb-1 transition-colors"
+                href="stitch_dashboard.html">Dashboard</a>
+
+            <a class="text-[#c4c5d9] hover:text-white transition-colors" href="stitch_fileir.html">File FIR</a>
+
+            <a class="text-[#c4c5d9] hover:text-white transition-colors" href="stitch_verify.html">Verify Case</a>
+        </div>
+        <div class="flex items-center gap-4">
+            <button onclick="connectWallet()" class="primary-gradient text-white px-6 py-2 rounded-lg font-bold">
+
+                <span id="walletText">Connect Wallet</span>
+
+            </button>
+        </div>
+    </nav>
+    <main class="pt-28 pb-20 px-8 max-w-7xl mx-auto">
+        <h2 class="text-primary text-2xl font-bold mb-4">Police Admin Dashboard</h2>
+
+        <p style="color:red;">🔒 Admin Access Only - Authorized Personnel</p>
+
+        <table border="1" style="width:100%; text-align:center; margin-top:20px;">
+            <tr>
+                <th>Case ID</th>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Evidence</th>
+                <th>Action</th>
+            </tr>
+
+            <tr>
+                <td>101</td>
+                <td>Theft Case</td>
+                <td>
+                    <select>
+                        <option>Pending</option>
+                        <option>Investigating</option>
+                        <option>Resolved</option>
+                    </select>
+                </td>
+                <td>2 Files</td>
+                <td><button>View</button></td>
+            </tr>
+
+        </table>
+        <!-- Welcome Header -->
+        <header class="mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-2">Command Center</h1>
+            <p class="text-on-surface-variant font-medium">Digital Ledger of Truth • Authority Node active</p>
+        </header>
+        <!-- Hero Stats Grid -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-12">
+            <!-- Total Cases -->
+            <div
+                class="glass-panel p-6 rounded-xl border border-white/5 hover:border-primary/20 transition-all group relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                    <span class="material-symbols-outlined text-6xl text-primary-container">description</span>
+                </div>
+                <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-4">Total Cases</p>
+                <div class="flex items-end gap-2">
+                    <h2 class="text-4xl font-bold">1,284</h2>
+                    <span class="text-tertiary text-xs font-bold mb-1">+12%</span>
+                </div>
+                <div class="mt-4 h-1 w-full bg-surface-container rounded-full overflow-hidden">
+                    <div class="h-full bg-primary-container w-3/4"></div>
+                </div>
+            </div>
+            <!-- Filed -->
+            <div
+                class="glass-panel p-6 rounded-xl border border-white/5 hover:border-white/10 transition-all group relative overflow-hidden">
+                <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-4">Filed</p>
+                <div class="flex items-center gap-4">
+                    <div class="bg-[#FFAB00]/10 p-3 rounded-lg">
+                        <span class="material-symbols-outlined text-[#FFAB00]">add_circle</span>
+                    </div>
+                    <h2 class="text-4xl font-bold text-[#FFAB00]">42</h2>
+                </div>
+                <p class="mt-4 text-[10px] text-on-surface-variant font-medium">PENDING BLOCKCHAIN VALIDATION</p>
+            </div>
+            <!-- Under Investigation -->
+            <div
+                class="glass-panel p-6 rounded-xl border border-white/5 hover:border-white/10 transition-all group relative overflow-hidden">
+                <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-4">Under Investigation
+                </p>
+                <div class="flex items-center gap-4">
+                    <div class="bg-primary-container/10 p-3 rounded-lg">
+                        <span class="material-symbols-outlined text-primary-container">search</span>
+                    </div>
+                    <h2 class="text-4xl font-bold text-primary-container">318</h2>
+                </div>
+                <p class="mt-4 text-[10px] text-on-surface-variant font-medium">ACTIVE DETECTIVE ASSIGNMENTS</p>
+            </div>
+            <!-- Resolved -->
+            <div
+                class="glass-panel p-6 rounded-xl border border-white/5 hover:border-white/10 transition-all group relative overflow-hidden">
+                <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-4">Resolved</p>
+                <div class="flex items-center gap-4">
+                    <div class="bg-[#36B37E]/10 p-3 rounded-lg">
+                        <span class="material-symbols-outlined text-[#36B37E]">check_circle</span>
+                    </div>
+                    <h2 class="text-4xl font-bold text-[#36B37E]">844</h2>
+                </div>
+                <p class="mt-4 text-[10px] text-on-surface-variant font-medium">IMMUTABLE RECORD SEALED</p>
+            </div>
+            <!-- Closed -->
+            <div
+                class="glass-panel p-6 rounded-xl border border-white/5 hover:border-white/10 transition-all group relative overflow-hidden">
+                <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-4">Closed</p>
+                <div class="flex items-center gap-4">
+                    <div class="bg-[#434656]/20 p-3 rounded-lg">
+                        <span class="material-symbols-outlined text-[#8e90a2]">cancel</span>
+                    </div>
+                    <h2 class="text-4xl font-bold text-[#8e90a2]">80</h2>
+                </div>
+                <p class="mt-4 text-[10px] text-on-surface-variant font-medium">ARCHIVED FROM ACTIVE LEDGER</p>
+            </div>
+        </section>
+        <!-- Recent Cases Table Section -->
+        <section class="glass-panel rounded-xl border border-white/5 overflow-hidden shadow-2xl">
+            <div class="px-8 py-6 border-b border-[#434656]/15 flex justify-between items-center bg-white/5">
+                <div>
+                    <h3 class="text-xl font-bold tracking-tight">Recent Case Activity</h3>
+                    <p class="text-sm text-on-surface-variant">Live feed of blockchain-validated FIR entries</p>
+                </div>
+                <div class="flex gap-2">
+                    <div class="relative">
+                        <span
+                            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-sm text-outline">search</span>
+                        <input
+                            class="bg-surface-container-highest border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-1 focus:ring-primary-container w-64 placeholder:text-outline"
+                            placeholder="Search by Hash or ID..." type="text" />
+                    </div>
+                    <button
+                        class="bg-surface-container-high px-4 py-2 rounded-lg text-sm font-bold hover:bg-surface-bright transition-colors flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">filter_list</span>
+                        Filter
+                    </button>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-surface-container-low/50">
+                            <th class="px-8 py-4 text-[10px] uppercase tracking-widest font-black text-outline">Case ID
+                            </th>
+                            <th class="px-8 py-4 text-[10px] uppercase tracking-widest font-black text-outline">Title
+                            </th>
+                            <th class="px-8 py-4 text-[10px] uppercase tracking-widest font-black text-outline">Category
+                            </th>
+                            <th
+                                class="px-8 py-4 text-[10px] uppercase tracking-widest font-black text-outline text-center">
+                                Status</th>
+                            <th class="px-8 py-4 text-[10px] uppercase tracking-widest font-black text-outline">Filed
+                                Date</th>
+                            <th class="px-8 py-4 text-[10px] uppercase tracking-widest font-black text-outline">
+                                Blockchain TX Hash</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[#434656]/10">
+                        <!-- Row 1 -->
+                        <tr class="hover:bg-white/5 transition-colors group cursor-pointer">
+                            <td class="px-8 py-5 text-sm font-bold text-primary">#PC-1023</td>
+                            <td class="px-8 py-5 text-sm font-medium">Identity Theft</td>
+                            <td class="px-8 py-5">
+                                <span
+                                    class="px-2 py-1 bg-surface-container rounded text-[10px] font-bold uppercase tracking-tight">Cybercrime</span>
+                            </td>
+                            <td class="px-8 py-5 text-center">
+                                <span
+                                    class="px-3 py-1 bg-[#FFAB00]/10 text-[#FFAB00] rounded-full text-[10px] font-black uppercase ring-1 ring-[#FFAB00]/30">Filed</span>
+                            </td>
+                            <td class="px-8 py-5 text-sm text-on-surface-variant">2023-11-01</td>
+                            <td class="px-8 py-5">
+                                <div
+                                    class="flex items-center gap-2 font-mono text-xs text-outline group-hover:text-primary transition-colors">
+                                    0x5a2...3b1
+                                    <span class="material-symbols-outlined text-xs">open_in_new</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- Row 2 -->
+                        <tr class="hover:bg-white/5 transition-colors group cursor-pointer">
+                            <td class="px-8 py-5 text-sm font-bold text-primary">#PC-1022</td>
+                            <td class="px-8 py-5 text-sm font-medium">Financial Fraud</td>
+                            <td class="px-8 py-5">
+                                <span
+                                    class="px-2 py-1 bg-surface-container rounded text-[10px] font-bold uppercase tracking-tight">Fraud</span>
+                            </td>
+                            <td class="px-8 py-5 text-center">
+                                <span
+                                    class="px-3 py-1 bg-[#36B37E]/10 text-[#36B37E] rounded-full text-[10px] font-black uppercase ring-1 ring-[#36B37E]/30">Resolved</span>
+                            </td>
+                            <td class="px-8 py-5 text-sm text-on-surface-variant">2023-10-28</td>
+                            <td class="px-8 py-5">
+                                <div
+                                    class="flex items-center gap-2 font-mono text-xs text-outline group-hover:text-primary transition-colors">
+                                    0xb1c...9a2
+                                    <span class="material-symbols-outlined text-xs">open_in_new</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- Row 3 -->
+                        <tr class="hover:bg-white/5 transition-colors group cursor-pointer">
+                            <td class="px-8 py-5 text-sm font-bold text-primary">#PC-1021</td>
+                            <td class="px-8 py-5 text-sm font-medium">Property Theft</td>
+                            <td class="px-8 py-5">
+                                <span
+                                    class="px-2 py-1 bg-surface-container rounded text-[10px] font-bold uppercase tracking-tight">Theft</span>
+                            </td>
+                            <td class="px-8 py-5 text-center">
+                                <span
+                                    class="px-3 py-1 bg-primary-container/10 text-primary-container rounded-full text-[10px] font-black uppercase ring-1 ring-primary-container/30">Under
+                                    Investigation</span>
+                            </td>
+                            <td class="px-8 py-5 text-sm text-on-surface-variant">2023-10-25</td>
+                            <td class="px-8 py-5">
+                                <div
+                                    class="flex items-center gap-2 font-mono text-xs text-outline group-hover:text-primary transition-colors">
+                                    0x3d4...7f1
+                                    <span class="material-symbols-outlined text-xs">open_in_new</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div
+                class="px-8 py-4 bg-surface-container-low/30 border-t border-[#434656]/15 flex justify-between items-center">
+                <p class="text-[10px] text-outline font-bold uppercase tracking-widest">Showing 3 of 1,284 entries</p>
+                <div class="flex gap-2">
+                    <button class="p-1 hover:text-primary transition-colors"><span
+                            class="material-symbols-outlined">chevron_left</span></button>
+                    <button class="p-1 hover:text-primary transition-colors"><span
+                            class="material-symbols-outlined">chevron_right</span></button>
+                </div>
+            </div>
+        </section>
+        <!-- Decorative Action Section (Asymmetric) -->
+        <section class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div
+                class="md:col-span-2 primary-gradient p-10 rounded-xl relative overflow-hidden flex flex-col justify-center">
+                <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-white/10 rounded-full blur-[80px]"></div>
+                <h3 class="text-3xl font-black mb-4 relative z-10">Generate Secure Evidence Report</h3>
+                <p class="text-on-primary-container mb-8 max-w-lg relative z-10">Utilize our zero-knowledge proof system
+                    to share case details with legal representatives without exposing sensitive civilian identity data.
+                </p>
+                <div class="flex gap-4 relative z-10">
+                    <button
+                        class="bg-white text-on-primary px-8 py-3 rounded-lg font-black hover:bg-on-primary-container transition-all active:scale-95">START
+                        EXPORT</button>
+                    <button
+                        class="border border-white/30 text-white px-8 py-3 rounded-lg font-black hover:bg-white/10 transition-all">VIEW
+                        DOCS</button>
+                </div>
+            </div>
+            <div
+                class="glass-panel p-8 rounded-xl border border-white/5 flex flex-col items-center text-center justify-center">
+                <div class="w-16 h-16 bg-tertiary/10 rounded-full flex items-center justify-center mb-6">
+                    <span class="material-symbols-outlined text-tertiary text-3xl"
+                        style="font-variation-settings: 'FILL' 1;">verified</span>
+                </div>
+                <h4 class="text-xl font-bold mb-2">Node Status: Healthy</h4>
+                <p class="text-on-surface-variant text-sm mb-6">Your connection is secured via end-to-end cryptographic
+                    tunnels.</p>
+                <div class="w-full flex justify-center gap-1">
+                    <div class="h-8 w-1 bg-tertiary"></div>
+                    <div class="h-10 w-1 bg-tertiary"></div>
+                    <div class="h-12 w-1 bg-tertiary"></div>
+                    <div class="h-8 w-1 bg-tertiary"></div>
+                    <div class="h-6 w-1 bg-tertiary"></div>
+                    <div class="h-10 w-1 bg-tertiary"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer
+        class="flex flex-col items-center justify-center gap-4 w-full full-width py-12 bg-[#0a0e1a] border-t border-[#434656]/15">
+        <div class="text-lg font-bold text-[#b8c3ff] font-['Inter']">Police-Chain — Secured by Blockchain</div>
+        <div class="flex gap-8">
+            <a class="text-[#c4c5d9] hover:text-[#2e5bff] transition-colors font-['Inter'] text-sm tracking-widest uppercase"
+                href="#">Terms of Service</a>
+            <a class="text-[#c4c5d9] hover:text-[#2e5bff] transition-colors font-['Inter'] text-sm tracking-widest uppercase"
+                href="#">Privacy Policy</a>
+            <a class="text-[#c4c5d9] hover:text-[#2e5bff] transition-colors font-['Inter'] text-sm tracking-widest uppercase"
+                href="#">Blockchain Explorer</a>
+        </div>
+        <div class="mt-4 text-outline text-[10px] uppercase tracking-[0.2em]">© 2023 Digital Authority Protocol</div>
+    </footer>
+    <script>
+        function connectWallet() {
+            localStorage.setItem("wallet", "connected");
+            document.getElementById("walletText").innerText = "Wallet Connected ✅";
+        }
+
+        if (localStorage.getItem("wallet") === "connected") {
+            document.getElementById("walletText").innerText = "Wallet Connected ✅";
+        }
+    </script>
+</body>
+
+</html>

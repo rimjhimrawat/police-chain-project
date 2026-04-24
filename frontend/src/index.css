@@ -1,0 +1,20 @@
+/* Police-Chain — Stitch MCP Sentinel Protocol */
+.glass-panel {
+  background: rgba(23, 27, 40, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+.gradient-button {
+  background: linear-gradient(135deg, #2e5bff 0%, #571bc1 100%);
+}
+.primary-gradient {
+  background: linear-gradient(135deg, #2e5bff 0%, #571bc1 100%);
+}
+.gradient-text {
+  background: linear-gradient(135deg, #b8c3ff 0%, #d0bcff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}

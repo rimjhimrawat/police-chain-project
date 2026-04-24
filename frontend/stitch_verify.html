@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Verify Case | Police-Chain</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-fixed-variant": "#5516be",
+                        "on-tertiary-fixed-variant": "#004f53",
+                        "on-primary-fixed": "#001356",
+                        "secondary-container": "#571bc1",
+                        "background": "#0f131f",
+                        "surface-container-highest": "#313442",
+                        "on-tertiary": "#003739",
+                        "inverse-surface": "#dfe2f3",
+                        "surface-dim": "#0f131f",
+                        "on-error": "#690005",
+                        "tertiary-fixed": "#63f7ff",
+                        "on-primary": "#002388",
+                        "surface-container-low": "#171b28",
+                        "surface": "#0f131f",
+                        "on-secondary": "#3c0091",
+                        "surface-container-high": "#262a37",
+                        "primary-fixed-dim": "#b8c3ff",
+                        "inverse-primary": "#124af0",
+                        "primary": "#b8c3ff",
+                        "tertiary-fixed-dim": "#00dce5",
+                        "outline-variant": "#434656",
+                        "inverse-on-surface": "#2c303d",
+                        "on-surface-variant": "#c4c5d9",
+                        "secondary": "#d0bcff",
+                        "surface-container-lowest": "#0a0e1a",
+                        "outline": "#8e90a2",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed": "#002021",
+                        "tertiary": "#00dce5",
+                        "surface-variant": "#313442",
+                        "on-surface": "#dfe2f3",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#e9ddff",
+                        "on-background": "#dfe2f3",
+                        "on-secondary-fixed": "#23005c",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "tertiary-container": "#00797e",
+                        "surface-tint": "#b8c3ff",
+                        "primary-fixed": "#dde1ff",
+                        "on-primary-container": "#efefff",
+                        "primary-container": "#2e5bff",
+                        "surface-bright": "#353946",
+                        "on-secondary-container": "#c4abff",
+                        "on-primary-fixed-variant": "#0035be",
+                        "on-tertiary-container": "#bbfbff",
+                        "surface-container": "#1b1f2c"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .glass-panel {
+            background: rgba(23, 27, 40, 0.8);
+            backdrop-filter: blur(24px);
+        }
+
+        .gradient-border {
+            position: relative;
+            border-radius: 0.5rem;
+        }
+
+        .gradient-border::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            padding: 1px;
+            border-radius: 0.5rem;
+            background: linear-gradient(to bottom right, #2e5bff, #571bc1);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body class="bg-surface-container-lowest text-on-surface font-body selection:bg-primary/30 min-h-screen">
+    <!-- TopNavBar Shell -->
+    <nav
+        class="fixed top-0 w-full z-50 bg-[#171b28]/80 backdrop-blur-3xl shadow-[0_0_40px_0_rgba(184,195,255,0.08)] bg-gradient-to-b from-white/5 to-transparent">
+        <div class="flex justify-between items-center px-8 h-20 w-full max-w-none">
+            <div class="flex items-center gap-8">
+                <span
+                    class="text-2xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-[#2e5bff] to-[#571bc1] font-['Inter']">Police-Chain</span>
+                <div class="hidden md:flex items-center gap-2">
+                    <a class="text-[#c4c5d9] hover:text-[#b8c3ff] px-4 py-2 transition-colors font-['Inter'] font-bold tracking-tight"
+                        href="stitch_dashboard.html">Dashboard</a>
+
+                    <a class="text-[#c4c5d9] hover:text-[#b8c3ff] px-4 py-2 transition-colors font-['Inter'] font-bold tracking-tight"
+                        href="stitch_fileir.html">File FIR</a>
+
+                    <a class="text-[#b8c3ff] border-b-2 border-[#b8c3ff] font-bold px-4 py-2 font-['Inter'] tracking-tight"
+                        href="stitch_verify.html">Verify Case</a>
+                </div>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-4 text-on-surface-variant">
+                    <button class="hover:bg-white/5 transition-all duration-300 p-2 rounded-full active:scale-95">
+                        <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                    </button>
+                    <button class="hover:bg-white/5 transition-all duration-300 p-2 rounded-full active:scale-95">
+                        <span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+                    </button>
+                </div>
+                <button onclick="connectWallet()"
+                    class="bg-gradient-to-r from-[#2e5bff] to-[#571bc1] text-on-primary px-6 py-2.5 rounded-lg font-bold">
+
+                    <span id="walletText">Connect Wallet</span>
+
+                </button>
+            </div>
+        </div>
+    </nav>
+    <main class="pt-32 pb-20 px-8 max-w-7xl mx-auto">
+        <!-- Header Section -->
+        <header class="mb-16">
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary text-4xl" data-icon="magnifying_glass">search</span>
+                Verify Case on Blockchain
+            </h1>
+            <p class="text-on-surface-variant text-lg max-w-2xl leading-relaxed">
+                Enter a Case ID to verify its data directly from the blockchain and check evidence integrity. Ensure
+                that the records are tamper-proof and authentic.
+            </p>
+        </header>
+
+        <!-- ADD BUTTON HERE -->
+        <div style="margin-bottom:20px;">
+            <button onclick="verifyUser()" style="padding:12px; background:#2e5bff; color:white; border-radius:8px;">
+                Verify with DigiLocker
+            </button>
+        </div>
+
+        <!-- Search Form Module -->
+        <section class="mb-16 relative">
+
+            <!-- Search Form Module -->
+            <section class="mb-16 relative">
+                <div
+                    class="bg-surface-container-low p-8 rounded-xl shadow-[0_0_40px_0_rgba(0,0,0,0.3)] border border-outline-variant/10 max-w-3xl">
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <div class="flex-grow relative">
+                            <input
+                                class="w-full bg-surface-container-highest border border-outline-variant/20 rounded-lg px-5 py-4 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all placeholder:text-outline"
+                                placeholder="Enter Case ID (e.g. 1024)" type="number" />
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-outline-variant">
+                                <span class="material-symbols-outlined" data-icon="fingerprint">fingerprint</span>
+                            </span>
+                        </div>
+                        <button
+                            class="bg-gradient-to-r from-primary-container to-secondary-container text-white px-8 py-4 rounded-lg font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all shadow-xl shadow-primary-container/10">
+                            <span class="material-symbols-outlined" data-icon="link">link</span>
+                            Verify on Blockchain
+                        </button>
+                    </div>
+                </div>
+                <!-- Decorative Glow -->
+                <div
+                    class="absolute -z-10 top-1/2 left-1/4 -translate-y-1/2 w-64 h-64 bg-primary/10 blur-[120px] rounded-full">
+                </div>
+            </section>
+            <!-- Results Section (Visible after search) -->
+            <div class="space-y-8">
+                <!-- Success Banner -->
+                <div
+                    class="bg-tertiary/5 border border-tertiary/20 rounded-xl p-6 flex items-center gap-4 shadow-[0_0_20px_0_rgba(0,220,229,0.05)]">
+                    <div class="bg-tertiary/20 p-2 rounded-full">
+                        <span class="material-symbols-outlined text-tertiary"
+                            data-icon="check_circle">check_circle</span>
+                    </div>
+                    <div>
+                        <h3 class="text-tertiary font-bold text-lg">Case Verified - Data Integrity Intact</h3>
+                        <p class="text-on-surface-variant text-sm">Blockchain confirmation received. No tampering
+                            detected.</p>
+                    </div>
+                </div>
+                <!-- Bento Layout for Details -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Blockchain Data Card -->
+                    <div
+                        class="glass-panel p-8 rounded-xl border border-outline-variant/10 shadow-2xl relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <span class="material-symbols-outlined text-6xl" data-icon="database">database</span>
+                        </div>
+                        <h3 class="text-primary font-bold text-xl mb-8 flex items-center gap-2">
+                            <span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+                            Blockchain Data
+                        </h3>
+                        <div class="space-y-6">
+                            <div class="flex justify-between items-center pb-4 border-b border-outline-variant/10">
+                                <span class="text-label-sm uppercase tracking-widest text-outline">Case ID</span>
+                                <span class="font-bold text-on-surface">#PC-1024</span>
+                            </div>
+                            <div class="flex justify-between items-start pb-4 border-b border-outline-variant/10">
+                                <span class="text-label-sm uppercase tracking-widest text-outline">Description</span>
+                                <span class="font-medium text-on-surface text-right max-w-[200px]">Commercial Fraud
+                                    Case</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-4 border-b border-outline-variant/10">
+                                <span class="text-label-sm uppercase tracking-widest text-outline">Filed By</span>
+                                <code
+                                    class="bg-surface-container-lowest px-2 py-1 rounded text-primary text-xs">0x71C...3a2</code>
+                            </div>
+                            <div class="flex justify-between items-center pb-4 border-b border-outline-variant/10">
+                                <span class="text-label-sm uppercase tracking-widest text-outline">Status</span>
+                                <span
+                                    class="px-3 py-1 bg-tertiary/10 text-tertiary rounded-full text-xs font-bold tracking-wider">INVESTIGATION</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-4 border-b border-outline-variant/10">
+                                <span class="text-label-sm uppercase tracking-widest text-outline">Timestamp</span>
+                                <span class="text-on-surface-variant">2024-03-15 14:30</span>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <span class="text-label-sm uppercase tracking-widest text-outline">Evidence Hash</span>
+                                <div
+                                    class="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant/15">
+                                    <code
+                                        class="text-xs text-secondary-fixed break-all font-mono leading-relaxed">8f2a6e9c4d1b0a5f8c3d9e2b1f0a7c4d5e8f9a2b3c4d5e6f7a8b9c0d1e2f3g4h</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Integrity Check Card -->
+                    <div
+                        class="glass-panel p-8 rounded-xl border border-outline-variant/10 shadow-2xl flex flex-col items-center justify-center text-center group relative overflow-hidden">
+                        <div
+                            class="absolute inset-0 bg-tertiary/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                        </div>
+                        <div class="relative mb-8">
+                            <!-- Animated-like Pulse Rings -->
+                            <div class="absolute inset-0 bg-tertiary/20 rounded-full blur-2xl animate-pulse"></div>
+                            <div
+                                class="relative bg-surface-container-high w-24 h-24 rounded-full flex items-center justify-center border-4 border-tertiary shadow-[0_0_30px_0_rgba(0,220,229,0.3)]">
+                                <span class="material-symbols-outlined text-tertiary text-5xl" data-icon="lock_open"
+                                    style="font-variation-settings: 'FILL' 1;">verified</span>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-on-surface mb-4">Integrity Check</h3>
+                        <p class="text-on-surface-variant max-w-xs leading-relaxed">
+                            Evidence hash matches between blockchain and database. No unauthorized changes detected
+                            since the initial filing.
+                        </p>
+                        <div class="mt-12 w-full grid grid-cols-2 gap-4">
+                            <div class="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant/10">
+                                <span class="block text-label-sm text-outline mb-1">NETWORK</span>
+                                <span class="text-tertiary font-bold">Ethereum L2</span>
+                            </div>
+                            <div class="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant/10">
+                                <span class="block text-label-sm text-outline mb-1">NODES</span>
+                                <span class="text-tertiary font-bold">24 Active</span>
+                            </div>
+                        </div>
+                        <div
+                            class="mt-8 flex items-center gap-2 text-xs font-medium text-tertiary bg-tertiary/10 px-4 py-2 rounded-full">
+                            <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                            Immutable Record Confirmed
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Additional Verification History (UX Enhancement) -->
+            <section class="mt-20">
+                <h4 class="text-label-md uppercase tracking-[0.2em] text-outline mb-8">Recent Verifications</h4>
+                <div class="bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant/5">
+                    <table class="w-full text-left">
+                        <thead class="bg-surface-container">
+                            <tr>
+                                <th class="px-6 py-4 text-xs font-bold text-outline">TIMESTAMP</th>
+                                <th class="px-6 py-4 text-xs font-bold text-outline">CASE ID</th>
+                                <th class="px-6 py-4 text-xs font-bold text-outline">REQUESTED BY</th>
+                                <th class="px-6 py-4 text-xs font-bold text-outline">RESULT</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-outline-variant/10">
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="px-6 py-4 text-sm text-on-surface-variant">Just Now</td>
+                                <td class="px-6 py-4 text-sm font-bold">#PC-1024</td>
+                                <td class="px-6 py-4 text-sm font-mono text-outline">Admin_Root</td>
+                                <td class="px-6 py-4 text-sm">
+                                    <span class="text-tertiary flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm"
+                                            data-icon="check_circle">check_circle</span>
+                                        Valid
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="px-6 py-4 text-sm text-on-surface-variant">2 mins ago</td>
+                                <td class="px-6 py-4 text-sm font-bold">#PC-0992</td>
+                                <td class="px-6 py-4 text-sm font-mono text-outline">Officer_442</td>
+                                <td class="px-6 py-4 text-sm">
+                                    <span class="text-tertiary flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm"
+                                            data-icon="check_circle">check_circle</span>
+                                        Valid
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+    </main>
+    <!-- Footer Shell -->
+    <footer class="bg-[#0a0e1a] w-full py-12 border-t border-[#434656]/15">
+        <div class="flex flex-col md:flex-row justify-between items-center px-12 w-full gap-8">
+            <div class="flex flex-col gap-2">
+                <span class="font-bold text-[#b8c3ff] text-xl">Police-Chain</span>
+                <p class="text-[#c4c5d9] text-xs font-['Inter'] tracking-widest uppercase">Police-Chain — Secured by
+                    Blockchain</p>
+            </div>
+            <div class="flex gap-8">
+                <a class="font-['Inter'] text-sm tracking-widest uppercase text-[#c4c5d9] hover:text-[#2e5bff] transition-colors"
+                    href="#">Privacy Policy</a>
+                <a class="font-['Inter'] text-sm tracking-widest uppercase text-[#c4c5d9] hover:text-[#2e5bff] transition-colors"
+                    href="#">Terms of Service</a>
+                <a class="font-['Inter'] text-sm tracking-widest uppercase text-[#c4c5d9] hover:text-[#2e5bff] transition-colors"
+                    href="#">Node Status</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_#00dce5]"></div>
+                <span class="text-xs text-outline tracking-widest uppercase">Mainnet Online</span>
+            </div>
+        </div>
+    </footer>
+    <script>
+        function verifyUser() {
+            alert("Connecting to DigiLocker...");
+            localStorage.setItem("verified", "true");
+            alert("Verification Successful ✅");
+            window.location.href = "stitch_fileir.html";
+        }
+    </script>
+    <script>
+        function connectWallet() {
+            localStorage.setItem("wallet", "connected");
+            document.getElementById("walletText").innerText = "Wallet Connected ✅";
+        }
+
+        if (localStorage.getItem("wallet") === "connected") {
+            document.getElementById("walletText").innerText = "Wallet Connected ✅";
+        }
+    </script>
+</body>
+
+</html>
